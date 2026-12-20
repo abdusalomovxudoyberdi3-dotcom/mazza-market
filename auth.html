@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro‘yxatdan o‘tish — Mazza Market</title>
+    <link rel="icon" type="image/jpeg" href="image_c775f09a.jpg">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <main class="auth-card">
+        <h1>Mazza Market</h1>
+        <p>Saytga kirish uchun Google orqali ro‘yxatdan o‘ting yoki avval ro‘yxatdan o‘tgan bo‘lsangiz, tizimga kiring.</p>
+
+        <div class="auth-options" role="group" aria-label="Hisob turi">
+            <button id="register-choice" class="auth-choice active" type="button">Ro‘yxatdan o‘tish</button>
+            <button id="login-choice" class="auth-choice" type="button">Kirish</button>
+        </div>
+
+        <div id="google-button"></div>
+        <p id="auth-message" role="status" aria-live="polite"></p>
+    </main>
+    <script src="/snow.js"></script>
+    <script src="/auth-config.js"></script>
+    <script src="/auth.js"></script>
+</body>
+</html>

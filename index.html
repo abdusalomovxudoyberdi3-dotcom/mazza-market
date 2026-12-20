@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazza Market — Salatlar va Yetkazib Berish</title>
+    <link rel="icon" type="image/jpeg" href="image_c775f09a.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- YUQORI RANG-BARANG MENYU -->
+    <header class="navbar">
+        <div class="logo" onclick="bolimOchish('salatlar')">
+            <img src="image_c775f09a.jpg" alt="Mazza">
+            <span>Mazza Market</span>
+        </div>
+
+        <nav class="menu">
+            <button class="menu-btn m-yashil active" onclick="bolimOchish('salatlar', this)">🥗 Salatlar</button>
+            <button class="menu-btn m-olov" onclick="bolimOchish('manzil', this)">📍 Manzilimiz</button>
+            <button class="menu-btn m-kok" onclick="bolimOchish('izohlar', this)">💬 Izohlar</button>
+            <button class="menu-btn m-pushti" onclick="bolimOchish('aloqa', this)">📞 Aloqa</button>
+            <button id="admin-nav" class="menu-btn m-binafsha" onclick="adminOchish()" hidden>🔐 Admin</button>
+        </nav>
+
+        <div id="user-info" class="user-info">
+            <span id="user-name">Google hisobi tekshirilmoqda...</span>
+            <button class="logout-btn" onclick="foydalanuvchiChiqish()">Chiqish</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- 1-BO'LIM: SALATLAR KATALOGI -->
+        <section id="salatlar" class="page-section active">
+            <div class="hero-banner">
+                <h1>Eng sara va tabiiy salatlar!</h1>
+                <p>Urgut bo'ylab tez va sifatli yetkazib berish xizmati</p>
+            </div>
+
+            <div class="products-grid" id="mahsulotlarRoyxati">
+                <!-- 1-SALAT -->
+                <div class="product-card">
+                    <img src="rasim1.jpg" alt="Sabzi salat">
+                    <div class="card-body">
+                        <h3>Koreyscha Sabzi Salat</h3>
+                        <p>Tabiiy sabzi, kashnich va maxsus ziravorlar bilan.</p>
+                        <div class="price">15 000 so'm / kg</div>
+                        <button class="action-btn bg-yashil" onclick="buyurtmagaOtish('Koreyscha Sabzi Salat')">Buyurtma berish</button>
+                    </div>
+                </div>
+
+                <!-- 2-SALAT -->
+                <div class="product-card">
+                    <img src="rasim2.jpg" alt="Lavlagi salat">
+                    <div class="card-body">
+                        <h3>Yong'oqli Lavlagi Salat</h3>
+                        <p>Qaynatilgan qizil lavlagi, yong'oq va mayin sous.</p>
+                        <div class="price">18 000 so'm / kg</div>
+                        <button class="action-btn bg-yashil" onclick="buyurtmagaOtish('Yong\'oqli Lavlagi Salat')">Buyurtma berish</button>
+                    </div>
+                </div>
+
+                <!-- 3-SALAT -->
+                <div class="product-card">
+                    <img src="rasim3.jpg" alt="Karam salyoni">
+                    <div class="card-body">
+                        <h3>Tuzlangan Karam Salyoni</h3>
+                        <p>Qarsildoq oq karam, sabzi va ko'katlar bilan.</p>
+                        <div class="price">12 000 so'm / kg</div>
+                        <button class="action-btn bg-yashil" onclick="buyurtmagaOtish('Tuzlangan Karam Salyoni')">Buyurtma berish</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-BO'LIM: LOKATSIYA -->
+        <section id="manzil" class="page-section">
+            <div class="card-box border-olov">
+                <h2>📍 Bizning Manzilimiz (Urgut)</h2>
+                <p class="subtitle">Do'konimizga tashrif buyuring yoki xaritadan manzilimizni ko'ring:</p>
+                <iframe src="https://google.com" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </section>
+
+        <!-- 3-BO'LIM: MIJOZLAR IZOHLARI -->
+        <section id="izohlar" class="page-section">
+            <div class="card-box border-kok">
+                <h2>💬 Mijozlar fikri va izohlar</h2>
+                <p class="subtitle">Salatlarimiz haqida o'z fikringizni yozib qoldiring:</p>
+                <input type="text" id="izohIsm" placeholder="Ismingizni yozing">
+                <textarea id="izohMatn" rows="3" placeholder="Izohingizni yozing..."></textarea>
+                <button class="action-btn bg-kok" onclick="izohQoshish()">Izohni joylash</button>
+
+                <div id="izohlarRoyxati" class="list-area"></div>
+            </div>
+        </section>
+
+        <!-- 4-BO'LIM: ALOQAGA CHIQISH VA BUYURTMA -->
+        <section id="aloqa" class="page-section">
+            <div class="card-box border-pushti">
+                <h2>📞 Buyurtma berish va Aloqa</h2>
+                <p class="subtitle">Ma'lumotlaringizni qoldiring, operatorimiz darhol bog'lanadi:</p>
+                <input type="text" id="mijozIsmi" placeholder="Ismingiz">
+                <p  class="maxsus"> MuroJat uchun Telefin raqam: +998 93 367 14 89</p>
+                <textarea id="mijozXabar" rows="3" placeholder="Qaysi salatdan necha kg buyurtma qilasiz?"></textarea>
+                <button class="action-btn bg-pushti" onclick="xabarYuborish()">Buyurtmani yuborish</button>
+            </div>
+        </section>
+
+        <!-- 5-BO'LIM: ADMIN PANEL -->
+        <section id="admin" class="page-section">
+            <div class="admin-grid">
+                <div class="card-box border-yashil">
+                    <h2>➕ Yangi salat qo'shish</h2>
+                    <input type="text" id="yangiNomi" placeholder="Salat nomi (masalan: Olivye)">
+                    <input type="text" id="yangiNarxi" placeholder="Narxi (masalan: 22 000 so'm / kg)">
+                    <input type="text" id="yangiRasm" placeholder="Rasm nomi (masalan: rasim1.png yoki internet ssilkasi)">
+                    <textarea id="yangiTavsif" rows="2" placeholder="Qisqacha tarkibi..."></textarea>
+                    <button class="action-btn bg-yashil" onclick="mahsulotQoshish()">Saytga joylash</button>
+                </div>
+
+                <div class="card-box border-binafsha">
+                    <h2>📥 Kelgan buyurtmalar va xabarlar</h2>
+                    <div id="kelganXabarlar" class="list-area">Hozircha buyurtmalar yo'q.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/snow.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

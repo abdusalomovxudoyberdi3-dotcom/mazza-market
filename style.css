@@ -1,0 +1,334 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* YUQORI MENYU */
+.navbar {
+    background: #ffffff;
+    padding: 15px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0b875b;
+    cursor: pointer;
+}
+
+.logo img {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-btn {
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    opacity: 0.85;
+}
+
+.menu-btn:hover, .menu-btn.active {
+    transform: translateY(-3px);
+    opacity: 1;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+}
+
+/* Menyu ranglari */
+.m-yashil { background: linear-gradient(45deg, #0ba360, #3cba92); }
+.m-olov { background: linear-gradient(45deg, #f83600, #f9d423); }
+.m-kok { background: linear-gradient(45deg, #2193b0, #6dd5ed); }
+.m-pushti { background: linear-gradient(45deg, #ff0844, #ffb199); }
+.m-binafsha { background: linear-gradient(45deg, #7000ff, #b06ab3); }
+
+/* ASOSIY KONTEYNER VA ALOHIDA SAHIFALAR */
+.container {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.page-section {
+    display: none;
+    animation: fadeIn 0.35s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BANNER */
+.hero-banner {
+    background: linear-gradient(120deg, #0ba360, #3cba92);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(11, 163, 96, 0.25);
+}
+
+.hero-banner h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* GRID MAHSULOTLAR */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s;
+    border-top: 5px solid #0ba360;
+}
+
+.product-card:nth-child(2n) { border-top-color: #ff6b35; }
+.product-card:nth-child(3n) { border-top-color: #7000ff; }
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.card-body p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0b875b;
+    margin-top: auto;
+    margin-bottom: 14px;
+}
+
+/* BO'LIM QUTILARI */
+.card-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    border-top: 6px solid #0ba360;
+}
+
+.border-olov { border-top-color: #ff6b35; }
+.border-kok { border-top-color: #2193b0; }
+.border-pushti { border-top-color: #ff0844; }
+.border-binafsha { border-top-color: #7000ff; }
+
+.subtitle {
+    color: #64748b;
+    margin: 8px 0 18px 0;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #0ba360;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.action-btn:hover { opacity: 0.9; }
+
+.bg-yashil { background: #0ba360; }
+.bg-kok { background: #2193b0; }
+.bg-pushti { background: #ff0844; }
+
+.delete-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+
+.maxsus{
+    box-shadow: #1e293b;
+    color:grey
+}
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.list-area {
+    margin-top: 20px;
+}
+
+.item-card {
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 5px solid #2193b0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #166534;
+    font-weight: 700;
+}
+
+.logout-btn {
+    padding: 8px 13px;
+    border: 1px solid #86efac;
+    border-radius: 20px;
+    background: #f0fdf4;
+    color: #166534;
+    cursor: pointer;
+}
+
+.auth-card {
+    width: min(100%, 440px);
+    margin: 10vh auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.auth-card h1 {
+    color: #0b875b;
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.auth-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.auth-choice {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+}
+
+.auth-choice.active {
+    border-color: #0ba360;
+    background: #f0fdf4;
+    color: #166534;
+    font-weight: 700;
+}
+
+#google-button {
+    display: flex;
+    justify-content: center;
+    min-height: 42px;
+}
+
+#auth-message {
+    min-height: 24px;
+    margin: 14px 0 0;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+@media (max-width: 720px) {
+    .user-info {
+        width: 100%;
+        justify-content: center;
+    }
+}
