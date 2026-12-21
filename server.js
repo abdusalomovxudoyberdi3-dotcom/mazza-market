@@ -305,6 +305,7 @@ async function route(req, res) {
         '/style.css': ['style.css', 'text/css; charset=utf-8'],
         '/script.js': ['script.js', 'application/javascript; charset=utf-8'],
         '/snow.js': ['snow.js', 'application/javascript; charset=utf-8'],
+        '/season.js': ['season.js', 'application/javascript; charset=utf-8'],
         '/image_c775f09a.jpg': ['image_c775f09a.jpg', 'image/jpeg'],
         '/rasim1.jpg': ['rasim1.jpg', 'image/jpeg'],
         '/rasim2.jpg': ['rasim2.jpg', 'image/jpeg'],
